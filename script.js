@@ -151,3 +151,18 @@ if(chainFig){
   const upd=()=>{const r=band.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=(r.top+r.height/2-innerHeight/2)/innerHeight;img.style.transform=`translateY(${(p*-6).toFixed(2)}%)`;};
   addEventListener('scroll',upd,{passive:true});upd();
 })();
+
+/* 頁首：往下捲時收起、往上捲時出現（選單開啟或鍵盤聚焦時不收） */
+(()=>{
+  const h=document.querySelector('.site-header');if(!h)return;
+  let lastY=scrollY,ticking=false;
+  const upd=()=>{
+    const y=scrollY,menuOpen=document.querySelector('#site-nav.open'),focusIn=h.contains(document.activeElement)&&document.activeElement!==document.body;
+    if(y<120||y<lastY-4||menuOpen||focusIn)h.classList.remove('is-hidden');
+    else if(y>lastY+4)h.classList.add('is-hidden');
+    lastY=y;ticking=false;
+  };
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
+  h.addEventListener('focusin',()=>h.classList.remove('is-hidden'));
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)setTimeout(()=>h.classList.remove('is-hidden'),700);});
+})();
