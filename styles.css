@@ -806,6 +806,18 @@ main [id]{scroll-margin-top:72px}
 .band-inner footer{margin-top:28px;font-size:14px;font-weight:700;letter-spacing:.12em;color:#B7CAC0}
 .band-inner footer::before{content:"";display:inline-block;width:32px;height:2px;margin-right:12px;vertical-align:middle;background:var(--amber)}
 
+
+/* ===== 時間軸照片：統一色調（與首屏同一語言），滑過恢復原色 ===== */
+.journey-track picture{position:relative;display:block;border-radius:6px;overflow:hidden;isolation:isolate}
+.journey-track picture::after{content:"";position:absolute;inset:0;background:#2B6A5C;mix-blend-mode:multiply;opacity:.32;transition:opacity .6s var(--ease);pointer-events:none}
+.journey-track img{filter:grayscale(.85) contrast(1.06) brightness(1.06);transition:filter .6s var(--ease),transform .8s var(--ease)}
+@media (hover:hover){
+  .journey-track li:hover img{filter:none;transform:scale(1.03)}
+  .journey-track li:hover picture::after{opacity:0}
+}
+.journey-track li:focus-within img{filter:none}
+.journey-track li:focus-within picture::after{opacity:0}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
